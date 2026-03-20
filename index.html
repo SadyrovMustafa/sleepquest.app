@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SleepQuest - Sleep tracker with Apple Health sync, sleep score, and rewards. Track your sleep, earn XP & achievements.">
+  <title>SleepQuest — Sleep Tracker & Wellness</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0D0D12 0%, #12121A 50%, #1A1A2E 100%);
+      color: #F5F5F7;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #6C5CE7, #8B7CF7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle { font-size: 1.25rem; color: #B0B0B8; margin-bottom: 40px; }
+    .features { display: grid; gap: 20px; margin: 40px 0; }
+    .feature {
+      background: rgba(30, 30, 46, 0.8);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .feature h3 { color: #6C5CE7; margin-bottom: 8px; font-size: 1.1rem; }
+    .feature p { color: #B0B0B8; font-size: 0.95rem; }
+    .cta {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #6C5CE7, #8B7CF7);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108, 92, 231, 0.4); }
+    .links { margin-top: 48px; }
+    .links a { color: #00CEC9; text-decoration: none; margin-right: 24px; }
+    .links a:hover { text-decoration: underline; }
+
+    .section { margin: 64px 0; }
+    .section h2 { font-size: 1.5rem; color: #F5F5F7; margin-bottom: 24px; }
+
+    .reviews { display: grid; gap: 20px; }
+    .review {
+      background: rgba(30, 30, 46, 0.8);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .review .stars { color: #FFD700; margin-bottom: 8px; font-size: 1.1rem; }
+    .review p { color: #B0B0B8; font-style: italic; margin-bottom: 12px; }
+    .review .author { color: #6C5CE7; font-size: 0.9rem; }
+
+    .faq { display: grid; gap: 16px; }
+    .faq-item {
+      background: rgba(30, 30, 46, 0.8);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .faq-item h4 { color: #F5F5F7; font-size: 1rem; margin-bottom: 8px; }
+    .faq-item p { color: #B0B0B8; font-size: 0.95rem; }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .plan {
+      background: rgba(30, 30, 46, 0.8);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .plan.premium { border-color: rgba(108, 92, 231, 0.5); }
+    .plan h3 { color: #6C5CE7; margin-bottom: 16px; font-size: 1.2rem; }
+    .plan ul { list-style: none; margin: 0; }
+    .plan li { color: #B0B0B8; padding: 8px 0; padding-left: 24px; position: relative; }
+    .plan li::before { content: '✓'; color: #00CEC9; position: absolute; left: 0; }
+    .plan li.disabled { opacity: 0.5; }
+    .plan li.disabled::before { content: '—'; color: #666; }
+    @media (max-width: 500px) { .comparison { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SleepQuest</h1>
+    <p class="subtitle">Sleep tracker & wellness. Track your sleep, earn rewards.</p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Apple Health Sync</h3>
+        <p>Connect Apple Health — your sleep data syncs automatically every morning.</p>
+      </div>
+      <div class="feature">
+        <h3>Sleep Score & Phases</h3>
+        <p>See your sleep quality score, deep/REM/light phases, and trends over time.</p>
+      </div>
+      <div class="feature">
+        <h3>Earn XP & Achievements</h3>
+        <p>The better you sleep, the more you earn. Level up, collect items, build streaks.</p>
+      </div>
+      <div class="feature">
+        <h3>In-App Tracking</h3>
+        <p>No Apple Watch? Record sleep directly in the app. Tap Start → Woke Up.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Reviews</h2>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Finally a sleep app that makes tracking fun. The gamification keeps me motivated."</p>
+          <span class="author">— App Store User</span>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Apple Health sync works perfectly. Love seeing my sleep phases every morning."</p>
+          <span class="author">— App Store User</span>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★☆</div>
+          <p>"Simple and effective. In-app tracking is great when I forget my watch."</p>
+          <span class="author">— App Store User</span>
+        </div>
+      </div>
+      <p style="color: #666; font-size: 0.85rem; margin-top: 12px;">Replace with real reviews after launch from App Store</p>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h4>How does Apple Health sync work?</h4>
+          <p>Grant SleepQuest access to Health data. Each morning, the app reads your last night's sleep and saves it with a score and rewards.</p>
+        </div>
+        <div class="faq-item">
+          <h4>I don't have Apple Watch. Can I still use the app?</h4>
+          <p>Yes! Use "In-App Tracking" — tap Start Sleep when you go to bed and Woke Up when you wake. The session is saved to your history.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What does Premium include?</h4>
+          <p>More sleep history (90 vs 30 entries), advanced features, and removes ads. Manage subscription in device Settings.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How many times can I sync per day?</h4>
+          <p>Up to 2 syncs per day. This includes both Health sync and in-app tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Free vs Premium</h2>
+      <div class="comparison">
+        <div class="plan">
+          <h3>Free</h3>
+          <ul>
+            <li>Apple Health sync</li>
+            <li>In-app sleep tracking</li>
+            <li>Sleep score & phases</li>
+            <li>30 history entries</li>
+            <li>XP, coins, achievements</li>
+            <li>Reminders & goals</li>
+            <li class="disabled">90 history entries</li>
+            <li class="disabled">Advanced features</li>
+          </ul>
+        </div>
+        <div class="plan premium">
+          <h3>Premium</h3>
+          <ul>
+            <li>Apple Health sync</li>
+            <li>In-app sleep tracking</li>
+            <li>Sleep score & phases</li>
+            <li>90 history entries</li>
+            <li>XP, coins, achievements</li>
+            <li>Reminders & goals</li>
+            <li>Advanced features</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="cta" href="https://apps.apple.com/app/sleepquest" target="_blank" rel="noopener">Download on App Store</a>
+
+    <div class="links">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+  </div>
+</body>
+</html>
